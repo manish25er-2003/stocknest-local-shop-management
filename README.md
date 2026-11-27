@@ -18,19 +18,17 @@ The Firebase web configuration is public client configuration, not an Admin cred
 
 Until Firebase is configured and the inventory phases are implemented, dashboard figures are clearly marked as preview data.
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare Workers
 
-This is a static React/Vite app and does not require a Worker runtime. Create a Cloudflare Pages project from this repository with:
+This is a static React/Vite single-page app served with Workers Static Assets. In the Cloudflare Workers build settings, use:
 
-- Framework preset: React (Vite)
-- Root directory: `/`
 - Build command: `npm run build`
-- Build output directory: `dist`
-- Node.js: `24.21.0` (matches `.nvmrc`; Cloudflare Pages also supports `.nvmrc`)
+- Deploy command: `npx wrangler deploy`
+- Node.js: `24.21.0` (matches `.nvmrc`)
 
-Add the six `VITE_FIREBASE_*` values from `.env.example` in the Pages project’s environment-variable settings for both Production and Preview if Firebase is configured. These are Firebase web client settings and are embedded in the public build; never add Firebase Admin credentials or service-account keys. Without these values, the site still builds, but Firebase-backed features remain unavailable and the dashboard uses preview data.
+The [Wrangler configuration](./wrangler.jsonc) deploys `dist` and enables SPA fallback for unmatched navigation paths. Do not add a catch-all `_redirects` rule to `/index.html`; Workers validates that file and can reject self-matching rules as infinite loops. No `_redirects` file is needed for React Router routes.
 
-Cloudflare Pages automatically serves this single-page app for direct navigation to React Router paths because the build does not include a top-level `404.html`. Do not add a catch-all `_redirects` rule to `/index.html`; Wrangler can reject it as an infinite loop.
+If Firebase is configured, add the six `VITE_FIREBASE_*` values from `.env.example` to the Cloudflare build environment. These are Firebase web client settings and are embedded in the public build; never add Firebase Admin credentials or service-account keys. Without these values, the site still builds, but Firebase-backed features remain unavailable and the dashboard uses preview data.
 
 ## Scripts
 
