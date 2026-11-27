@@ -18,6 +18,20 @@ The Firebase web configuration is public client configuration, not an Admin cred
 
 Until Firebase is configured and the inventory phases are implemented, dashboard figures are clearly marked as preview data.
 
+## Deploy to Cloudflare Pages
+
+This is a static React/Vite app and does not require a Worker runtime. Create a Cloudflare Pages project from this repository with:
+
+- Framework preset: React (Vite)
+- Root directory: `/`
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Node.js: `24.21.0` (matches `.nvmrc`; Cloudflare Pages also supports `.nvmrc`)
+
+Add the six `VITE_FIREBASE_*` values from `.env.example` in the Pages project’s environment-variable settings for both Production and Preview if Firebase is configured. These are Firebase web client settings and are embedded in the public build; never add Firebase Admin credentials or service-account keys. Without these values, the site still builds, but Firebase-backed features remain unavailable and the dashboard uses preview data.
+
+The `public/_redirects` file forwards direct navigation to React Router paths (such as `/products`) to the app entry point.
+
 ## Scripts
 
 - `npm run dev` starts the development server.
