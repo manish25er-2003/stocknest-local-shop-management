@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "StockNest",
+  "short_name": "StockNest",
+  "description": "Your local shop management app, always at your fingertips.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#041819",
+  "theme_color": "#32105B",
+  "icons": [
+    {
+      "src": "/stocknest-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/stocknest-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -7,7 +7,9 @@ const SPLASH_EXIT_MS = 550
 
 function SplashScreen() {
   const [isVisible, setIsVisible] = useState(
-    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    () =>
+      window.matchMedia('(max-width: 950px)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
   const [isExiting, setIsExiting] = useState(false)
 
@@ -15,10 +17,10 @@ function SplashScreen() {
     if (!isVisible) return undefined
 
     document.body.classList.add('stocknest-splash-open')
-    const appShell = document.querySelector('.app-shell')
-    if (appShell) {
-      appShell.inert = true
-      appShell.setAttribute('aria-hidden', 'true')
+    const appContent = document.querySelector('.app-route-content')
+    if (appContent) {
+      appContent.inert = true
+      appContent.setAttribute('aria-hidden', 'true')
     }
 
     const timer = window.setTimeout(() => setIsExiting(true), SPLASH_HOLD_MS)
@@ -26,9 +28,9 @@ function SplashScreen() {
     return () => {
       window.clearTimeout(timer)
       document.body.classList.remove('stocknest-splash-open')
-      if (appShell) {
-        appShell.inert = false
-        appShell.removeAttribute('aria-hidden')
+      if (appContent) {
+        appContent.inert = false
+        appContent.removeAttribute('aria-hidden')
       }
     }
   }, [isVisible])

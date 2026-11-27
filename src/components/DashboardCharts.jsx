@@ -12,23 +12,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-
-const weeklySales = [
-  { day: 'Fri', sales: 12000 },
-  { day: 'Sat', sales: 16800 },
-  { day: 'Sun', sales: 13800 },
-  { day: 'Mon', sales: 19000 },
-  { day: 'Tue', sales: 23500 },
-  { day: 'Wed', sales: 19500 },
-  { day: 'Thu', sales: 24850 },
-]
-
-const categories = [
-  { name: 'Grocery', percent: 42, products: 524, color: '#09b99c' },
-  { name: 'Beverages', percent: 24, products: 299, color: '#a775f2' },
-  { name: 'Personal Care', percent: 18, products: 224, color: '#ffb43d' },
-  { name: 'Household', percent: 16, products: 201, color: '#42a9f5' },
-]
+import { dashboardCategories as categories, weeklySales } from '../data/dashboardPreview.js'
 
 function SalesTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null

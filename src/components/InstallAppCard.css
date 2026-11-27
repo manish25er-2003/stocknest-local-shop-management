@@ -1,0 +1,385 @@
+.pwa-install-card {
+  position: fixed;
+  z-index: 20;
+  bottom: calc(82px + env(safe-area-inset-bottom));
+  left: 50%;
+  display: grid;
+  width: min(calc(100vw - 24px), 440px);
+  grid-template-columns: 42px minmax(0, 1fr) auto 28px;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid rgb(112 40 185 / 11%);
+  border-radius: 20px;
+  background: #fdfbff;
+  padding: 11px 10px;
+  box-shadow: 0 14px 40px rgb(34 16 58 / 20%), 0 2px 8px rgb(34 16 58 / 8%);
+  color: #32105b;
+  transform: translateX(-50%);
+  animation: pwa-card-enter 360ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.pwa-install-logo {
+  display: block;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.pwa-install-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pwa-install-copy strong {
+  color: #32105b;
+  font-size: 13px;
+  font-weight: 760;
+  line-height: 1.15;
+}
+
+.pwa-install-copy > span {
+  overflow: hidden;
+  color: #74677f;
+  font-size: 10px;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pwa-install-action,
+.pwa-dialog-done {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 12px;
+  background: #7028b9;
+  padding: 0 11px;
+  color: white;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 740;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.pwa-install-action:hover,
+.pwa-dialog-done:hover {
+  background: #5a1f98;
+}
+
+.pwa-install-action:active,
+.pwa-dialog-done:active {
+  transform: scale(0.97);
+}
+
+.pwa-install-action:disabled {
+  cursor: wait;
+  opacity: 0.76;
+}
+
+.pwa-install-dismiss,
+.pwa-dialog-close {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #82768c;
+  cursor: pointer;
+}
+
+.pwa-install-dismiss:hover,
+.pwa-dialog-close:hover {
+  background: #f0e9f8;
+  color: #32105b;
+}
+
+.pwa-install-action:focus-visible,
+.pwa-install-dismiss:focus-visible,
+.pwa-dialog-close:focus-visible,
+.pwa-dialog-done:focus-visible,
+.settings-install-button:focus-visible {
+  outline: 3px solid #b98ae8;
+  outline-offset: 3px;
+}
+
+.pwa-dialog-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  background: rgb(25 13 38 / 48%);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  animation: pwa-backdrop-in 180ms ease both;
+}
+
+.pwa-instructions-dialog {
+  position: relative;
+  width: min(100%, 390px);
+  border: 1px solid rgb(185 138 232 / 25%);
+  border-radius: 24px;
+  background: #fdfbff;
+  padding: 27px 22px 20px;
+  box-shadow: 0 24px 70px rgb(18 9 31 / 28%);
+  color: #32105b;
+  animation: pwa-dialog-enter 240ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.pwa-dialog-close {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  width: 34px;
+  height: 34px;
+}
+
+.pwa-dialog-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgb(112 40 185 / 9%);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #f1e4ff, #fff4dc);
+  color: #7028b9;
+}
+
+.pwa-dialog-kicker {
+  margin: 18px 0 7px;
+  color: #8c62b0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.pwa-instructions-dialog h2 {
+  max-width: 300px;
+  margin: 0;
+  color: #32105b;
+  font-size: 20px;
+  font-weight: 760;
+  line-height: 1.2;
+}
+
+.pwa-dialog-description {
+  margin: 10px 0 18px;
+  color: #74677f;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.pwa-instruction-steps {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pwa-instruction-steps li {
+  display: grid;
+  min-height: 54px;
+  grid-template-columns: 38px 22px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #f0eaf6;
+  border-radius: 15px;
+  background: white;
+  padding: 8px 10px;
+  color: #4a3a59;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.pwa-step-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 12px;
+  background: #f2e9fc;
+  color: #7028b9;
+}
+
+.pwa-step-number {
+  color: #b98ae8;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.pwa-install-error {
+  margin: 12px 0 0;
+  border-radius: 12px;
+  background: #fff0ef;
+  padding: 10px 12px;
+  color: #9c3732;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.pwa-dialog-done {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 16px;
+  border-radius: 14px;
+  font-size: 12px;
+}
+
+.settings-page {
+  display: grid;
+  gap: 13px;
+  padding: 2px 0 18px;
+}
+
+.settings-install-panel {
+  border: 1px solid rgb(112 40 185 / 10%);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fff, #fbf7ff);
+  padding: 17px;
+  box-shadow: 0 7px 22px rgb(33 30 55 / 5%);
+}
+
+.settings-install-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.settings-install-heading img {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.settings-install-heading h2 {
+  margin: 0;
+  color: #32105b;
+  font-size: 15px;
+  font-weight: 760;
+}
+
+.settings-install-heading p {
+  margin: 4px 0 0;
+  color: #786d81;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.settings-install-status {
+  margin: 14px 0;
+  color: #655b6e;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.settings-installed-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #18764f;
+  font-weight: 650;
+}
+
+.settings-install-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 13px;
+  background: #7028b9;
+  padding: 0 15px;
+  color: white;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 720;
+  cursor: pointer;
+}
+
+.settings-install-button:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+@keyframes pwa-card-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes pwa-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pwa-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 360px) {
+  .pwa-install-card {
+    grid-template-columns: 38px minmax(0, 1fr) auto 24px;
+    gap: 6px;
+    padding: 10px 8px;
+  }
+
+  .pwa-install-logo {
+    width: 38px;
+    height: 38px;
+  }
+
+  .pwa-install-copy > span {
+    font-size: 9px;
+  }
+
+  .pwa-install-action {
+    min-height: 34px;
+    padding: 0 8px;
+    font-size: 9px;
+  }
+
+  .pwa-install-dismiss {
+    width: 24px;
+    height: 24px;
+  }
+
+  .pwa-instructions-dialog {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pwa-install-card,
+  .pwa-dialog-backdrop,
+  .pwa-instructions-dialog {
+    animation-duration: 0.01ms;
+  }
+}
