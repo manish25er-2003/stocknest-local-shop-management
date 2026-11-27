@@ -30,7 +30,7 @@ This is a static React/Vite app and does not require a Worker runtime. Create a 
 
 Add the six `VITE_FIREBASE_*` values from `.env.example` in the Pages project’s environment-variable settings for both Production and Preview if Firebase is configured. These are Firebase web client settings and are embedded in the public build; never add Firebase Admin credentials or service-account keys. Without these values, the site still builds, but Firebase-backed features remain unavailable and the dashboard uses preview data.
 
-The `public/_redirects` file forwards direct navigation to React Router paths (such as `/products`) to the app entry point.
+Cloudflare Pages automatically serves this single-page app for direct navigation to React Router paths because the build does not include a top-level `404.html`. Do not add a catch-all `_redirects` rule to `/index.html`; Wrangler can reject it as an infinite loop.
 
 ## Scripts
 
